@@ -1,0 +1,65 @@
+1. Prompt to Push Code to GitHub from Cursor:
+You are my AI pair programmer. Help me push my current project to GitHub.
+
+Steps to follow:
+1. Initialize a Git repository in the current Cursor workspace.
+2. Create a README.md file with a short description: "Synthetic Ecommerce Pipeline: Data Generation → SQLite Ingestion → SQL Queries".
+3. Stage all files.
+4. Commit with message: "Initial commit - ecommerce data pipeline".
+5. Create a new GitHub repository named "ecom-data-pipeline".
+6. Add the GitHub remote origin.
+7. Push all code to the main branch.
+
+Tell me exactly which terminal commands I need to run in Cursor’s terminal.
+
+2.Prompt to Generate Synthetic E-commerce Data
+Generate Python code that creates 5 synthetic e-commerce CSV files using Faker:
+
+Files needed:
+1. customers.csv (customer_id, name, email, phone, city, signup_date)
+2. products.csv (product_id, product_name, category, price)
+3. orders.csv (order_id, customer_id, order_date, status)
+4. order_items.csv (order_item_id, order_id, product_id, quantity, subtotal)
+5. payments.csv (payment_id, order_id, payment_method, amount, payment_date)
+
+Requirements:
+- Use realistic e-commerce values.
+- Ensure correct relational mapping (foreign keys match).
+- Produce around 500–1000 rows per file.
+- Save all CSVs inside a folder named /data.
+- Code must be runnable as: python generate_data.py
+
+Output the full Python file "generate_data.py".
+
+3.Prompt to Ingest Data into SQLite
+Write Python code to ingest the 5 synthetic e-commerce CSV files into a SQLite database.
+
+Requirements:
+- Database name: ecommerce.db
+- Tables:
+    customers, products, orders, order_items, payments
+- Use pandas to read CSVs and write to SQLite via to_sql(if_exists="replace").
+- Ensure correct datatypes and foreign keys.
+- Script should be executable as: python ingest_to_sqlite.py
+
+Produce the full Python file named ingest_to_sqlite.py.
+
+4. Prompt to Generate a SQL Query Joining Multiple Tables
+Generate an SQL query that joins multiple tables in the ecommerce.db database.
+
+Goal:
+Create a report that shows:
+customer_name, city, order_id, order_date, product_name,
+quantity, subtotal, payment_method, amount
+
+Tables joined:
+customers
+orders
+order_items
+products
+payments
+
+Order the output by order_date desc.
+
+Write ONLY the SQL query, no explanations.
+
